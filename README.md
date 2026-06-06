@@ -51,6 +51,28 @@ python src/first_flight.py
 
 A minimal demo: takes off to 0.4 m, hovers for 3 seconds, then lands.
 
+### Advanced flight scenarios
+
+These build on the Flow deck (positioning) and Multi-ranger deck (five-way ranging).
+Each shares `src/_common.py` for connect / arm / estimator-reset and lands safely on
+`Ctrl-C`. **Charge to ≥4.0 V and pass the preflight check first.**
+
+```bash
+python src/gesture_push.py         # 手勢互動：手靠近哪一面，它就往反方向退
+python src/autonomous_wander.py    # 自主避障：向前巡航，遇障礙自動轉向繞開
+python src/geofence.py             # 電子圍欄：飛出安全盒就自動拉回 / 降落
+python src/trajectory_flight.py [circle|figure8|square]   # 軌跡飛行 + 3D 重建報告
+```
+
+| Script | Needs | What it does |
+| --- | --- | --- |
+| `gesture_push.py` | Flow + Multi-ranger | Hovers at 0.3 m; pushes away from a hand on any side. Hand from above lands it. |
+| `autonomous_wander.py` | Flow + Multi-ranger | Cruises forward, turns toward the clearer side when an obstacle is ahead. |
+| `geofence.py` | Flow | Soft boundary pulls it back toward center; hard boundary triggers an immediate landing. |
+| `trajectory_flight.py` | Flow | Flies circle / figure-8 / square, records telemetry, writes a self-contained HTML report with top-down + isometric SVG plots of the actual path (no matplotlib needed). |
+
+Reports land in `reports/`, matching the preflight report's dark theme.
+
 ### Selecting the radio URI
 
 Both scripts default to `radio://0/80/2M`. Override it without editing the code via the
