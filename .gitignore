@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Caches
+.cache/
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+
+# Local Claude settings (machine-specific absolute paths)
+.claude/settings.local.json
